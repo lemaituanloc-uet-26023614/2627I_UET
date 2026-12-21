@@ -1,0 +1,8 @@
+import sys
+
+n, t = map(int, sys.stdin.read().split())
+days = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]   # 2020 là năm nhuận
+if 1 <= t <= 12 and 1 <= n <= days[t - 1]:
+    print(sum(days[:t - 1]) + n)
+else:
+    print("invalid")

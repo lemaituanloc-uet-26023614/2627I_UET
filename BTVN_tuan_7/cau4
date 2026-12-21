@@ -1,0 +1,3 @@
+phrases = [input().strip() for _ in range(4)]
+order = sorted(range(4), key=lambda i: phrases[i].lower())
+print(" ".join("ABCD"[i] for i in order))

@@ -1,0 +1,11 @@
+from collections import Counter
+
+arr = list(map(int, input().split()))
+cnt = Counter(arr)
+y = 0
+for x, c in cnt.items():
+    if c >= x:
+        y += c - x      
+    else:
+        y += c          
+print(y)

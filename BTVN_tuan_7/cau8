@@ -1,0 +1,21 @@
+a = list(map(int, input().split()))
+b = list(map(int, input().split()))
+
+def is_desc(x):
+    return len(x) > 1 and x[0] > x[-1]
+
+desc = is_desc(a) or is_desc(b)
+
+res = []
+i = j = 0
+while i < len(a) and j < len(b):
+    take_a = a[i] >= b[j] if desc else a[i] <= b[j]
+    if take_a:
+        res.append(a[i])
+        i += 1
+    else:
+        res.append(b[j])
+        j += 1
+res.extend(a[i:])
+res.extend(b[j:])
+print(*res)

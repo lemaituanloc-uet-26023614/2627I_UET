@@ -1,0 +1,19 @@
+arr = eval(input())
+
+cand, cnt = None, 0
+for x in arr:                 
+    if cnt == 0:
+        cand, cnt = x, 1
+    elif x == cand:
+        cnt += 1
+    else:
+        cnt -= 1
+
+total = 0
+for x in arr:
+    if x == cand:
+        total += 1
+if arr and total > len(arr) // 2:
+    print(cand)
+else:
+    print("not found")

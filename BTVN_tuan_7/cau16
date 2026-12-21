@@ -1,0 +1,23 @@
+def is_composite(x):
+    if x < 4:
+        return False
+    i = 2
+    while i * i <= x:
+        if x % i == 0:
+            return True
+        i += 1
+    return False
+
+a = list(map(int, input().split()))
+N = int(input())
+
+best_start, best_len, cur_len = 0, 0, 0
+for i, x in enumerate(a):
+    if x < N and is_composite(x):
+        cur_len += 1
+        if cur_len > best_len:        
+            best_len = cur_len
+            best_start = i - cur_len + 1
+    else:
+        cur_len = 0
+print(*a[best_start:best_start + best_len])

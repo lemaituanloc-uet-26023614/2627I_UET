@@ -1,0 +1,6 @@
+u =eval(input())
+d = []
+for i in u:
+    for j in i:
+        d.append(x)
+print(d)

@@ -1,0 +1,13 @@
+nums=eval(input())
+m=int(input())
+d = []   
+a = 0
+b = 0
+for x in nums:
+    a = (a + x) % m
+    b = max(b, a)                     
+    k = c.c_right(d, a)       
+    if k < len(d):
+        b = max(b, (a - d[k]) % m)
+    c.insort(d, a)
+print(b)

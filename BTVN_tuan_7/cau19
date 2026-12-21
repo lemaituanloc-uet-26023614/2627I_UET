@@ -1,0 +1,8 @@
+a = list(map(int, input().split()))
+k = int(input())
+
+def has_k(x):
+    return len(str(abs(x))) == k
+
+vals = iter(sorted(x for x in a if has_k(x)))
+print(*[next(vals) if has_k(x) else x for x in a])

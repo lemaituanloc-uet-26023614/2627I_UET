@@ -1,0 +1,13 @@
+import re
+import sys
+
+text = sys.stdin.read()
+nums = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", text)]
+total = sum(nums)
+avg = total / len(nums) if nums else 0
+
+def fmt(v):
+    return str(int(v)) if v == int(v) else str(round(v, 2))
+
+print(fmt(total))
+print(f"{avg:.2f}")

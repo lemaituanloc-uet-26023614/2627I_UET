@@ -1,0 +1,8 @@
+from collections import Counter
+arr = list(map(int, input().split()))
+cnt = Counter(arr)
+best = 0
+for x in cnt:
+    if x + 1 in cnt:
+        best = max(best, cnt[x] + cnt[x + 1])
+print(best)
